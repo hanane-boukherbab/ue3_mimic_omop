@@ -1,6 +1,5 @@
 -- =====================================================================================
 -- cdm.cdm_source : fiche d'identité de l'entrepôt (1 ligne)
--- Lue par les outils OHDSI (Achilles, Data Quality Dashboard, Atlas).
 -- =====================================================================================
 DELETE FROM {SCHEMA}.cdm_source;
 
@@ -16,7 +15,6 @@ SELECT
     DATE '2023-01-06'                                          AS source_release_date,
     current_date                                               AS cdm_release_date,
     'v5.4'                                                     AS cdm_version,
-    -- 756265 = "OMOP CDM Version 5.4" ; 0 si ce concept n'est pas dans le vocabulaire chargé
     COALESCE((SELECT concept_id FROM {SCHEMA}.concept WHERE concept_id = 756265), 0)
                                                                AS cdm_version_concept_id,
     COALESCE((SELECT vocabulary_version FROM {SCHEMA}.vocabulary WHERE vocabulary_id = 'None'),

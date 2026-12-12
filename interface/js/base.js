@@ -1,17 +1,10 @@
-/* =========================================================
-   base.js – l'entrepôt interrogeable directement dans le navigateur
-   On utilise DuckDB-WASM : le même moteur SQL que dans le notebook,
-   mais qui tourne dans la page web. Les tables sont lues dans les
-   fichiers CSV exportés par le notebook (data/tables/).
-   ========================================================= */
+/* ===== base.js – l'entrepôt interrogeable directement dans le navigateur ===== */
 
 import * as duckdb from "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm";
 
-let db = null;          // la base DuckDB
-let connexion = null;   // la connexion utilisée pour les requêtes
+let db = null;
+let connexion = null;
 
-/* Démarrage de la base et chargement des tables.
-   "pret" est une promesse : on écrit "await pret" avant toute requête. */
 export const pret = (async function () {
   // 1. Démarrer DuckDB dans un "worker" (tâche de fond du navigateur)
   const bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
@@ -36,7 +29,6 @@ export const pret = (async function () {
   return tables;
 })();
 
-/* Exécute une requête SQL et renvoie { colonnes: [...], lignes: [[...], ...] } */
 export async function executer(sql) {
   await pret;
   const resultat = await connexion.query(sql);
@@ -47,15 +39,14 @@ export async function executer(sql) {
   return { colonnes, lignes };
 }
 
-/* Convertit une valeur renvoyée par DuckDB en valeur lisible */
 function convertir(valeur, type) {
   if (valeur === null || valeur === undefined) return null;
   const nomType = String(type);
-  if (typeof valeur === "bigint") return Number(valeur);                       // entiers (COUNT, SUM…)
-  if (nomType.startsWith("Timestamp") || nomType.startsWith("Date")) {         // dates
+  if (typeof valeur === "bigint") return Number(valeur);
+  if (nomType.startsWith("Timestamp") || nomType.startsWith("Date")) {
     return new Date(Number(valeur)).toISOString().slice(0, 16).replace("T", " ");
   }
-  if (nomType.startsWith("Decimal")) return Number(String(valeur)) / 10 ** type.scale;  // décimaux
-  if (typeof valeur === "object") return String(valeur);                       // autres cas
+  if (nomType.startsWith("Decimal")) return Number(String(valeur)) / 10 ** type.scale;
+  if (typeof valeur === "object") return String(valeur);
   return valeur;
 }

@@ -1,9 +1,5 @@
 -- =====================================================================================
 -- cdm.death : 1 ligne par patient décédé  (source : src.patients + src.admissions)
---
--- - date : patients.dod (date de décès, hôpital ou registre d'état civil)
--- - heure : admissions.deathtime quand le décès a eu lieu à l'hôpital
--- - death_type_concept_id = 32817 (EHR) ; la cause n'est pas connue dans MIMIC.
 -- =====================================================================================
 DELETE FROM {SCHEMA}.death;
 

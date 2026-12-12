@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Explorateur IRA – Projet UE3</title>
 
-  <!-- Feuille de style -->
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Bibliothèque de graphiques (chargée depuis Internet) -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
@@ -19,7 +17,6 @@
       <h1>Explorateur IRA en réanimation</h1>
       <p>Projet UE3 · Entrepôt de données de santé alimenté par MIMIC-IV demo 2.2</p>
     </div>
-    <!-- État de la base interrogeable : rempli par js/base.js -->
     <div id="etat-base" class="etat chargement">Chargement de l'entrepôt…</div>
   </header>
 
@@ -41,7 +38,6 @@
         (<span class="badge mimic">Codes sources MIMIC</span> ou <span class="badge omop">OMOP standardisé</span>),
         modifiez-la si vous le souhaitez, puis exécutez-la : la réponse est calculée en direct sur les données.
       </p>
-      <!-- Les cartes sont créées par js/questionnaire.js à partir de js/questions.js -->
       <div id="liste-questions"></div>
     </section>
 
@@ -135,15 +131,10 @@
 
   <footer>Source des données : <span id="source"></span> · Les données restent sur cet ordinateur.</footer>
 
-  <!-- Données pour les tableaux de bord et liste des tables interrogeables (générées par le notebook) -->
   <script src="data/donnees.js"></script>
-  <!-- Fonctions de calcul : stades KDIGO, pourcentages, test de Fisher -->
   <script src="js/calculs.js"></script>
-  <!-- Questions posées à l'entrepôt (texte + requêtes SQL) -->
   <script src="js/questions.js"></script>
-  <!-- Tableaux de bord (onglets 3 à 5) -->
   <script src="js/app.js"></script>
-  <!-- Base interrogeable dans le navigateur (DuckDB) et questionnaire (onglets 1 et 2) -->
   <script src="js/questionnaire.js"></script>
 </body>
 </html>

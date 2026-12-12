@@ -1,13 +1,4 @@
-/* =========================================================
-   questions.js – les questions posées à l'entrepôt
-   Pour ajouter une question : copier un bloc { ... } et l'adapter.
-     titre        : la question, telle qu'affichée
-     explication  : ce que fait la requête et ce qu'il faut regarder
-     source       : requête SQL sur les données sources (schémas mimic.* et etude.*)
-     omop         : requête SQL sur l'entrepôt standardisé (schéma omop.*), ou null
-     graphique    : { x: "colonne", y: "colonne" } pour tracer des barres, ou null
-     fisher       : true si le résultat est un tableau 2 × 2 (2 lignes : groupe, oui, non)
-   ========================================================= */
+/* ===== questions.js – les questions posées à l'entrepôt ===== */
 
 window.QUESTIONS = [
 

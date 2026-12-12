@@ -1,11 +1,5 @@
 -- =====================================================================================
 -- cdm.observation : faits cliniques qui ne sont ni une maladie, ni un acte, ni une mesure
--- (source : etl_map.evenements_icd, domaine Observation)
---
--- Ce sont surtout des codes ICD "V" / "Z" : antécédents, statut (ex. porteur d'une
--- fistule de dialyse), facteurs de risque. Le vocabulaire OMOP les classe en Observation,
--- donc ils vont ici et non dans condition_occurrence.
--- Dates = début du séjour ; type = 32821 (EHR billing record).
 -- =====================================================================================
 DELETE FROM {SCHEMA}.observation;
 

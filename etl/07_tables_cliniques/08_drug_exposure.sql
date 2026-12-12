@@ -1,37 +1,21 @@
 -- =====================================================================================
 -- cdm.drug_exposure : médicaments  (3 sources réunies)
---
--- 1) Prescriptions hospitalières (src.prescriptions). Choix du concept, dans l'ordre :
---      a) le code NDC, s'il a une cible RxNorm vérifiée (etl_map.ndc_cibles) ;
---      b) sinon le NOM du médicament, s'il a été aligné dans Usagi (usagi_01) ;
---      c) sinon 0 (la ligne est gardée, sans concept standard).
---    Un nom Usagi peut viser plusieurs principes actifs (ex. Piperacillin-Tazobactam)
---    -> une ligne par principe actif.
---    type = 32838 "EHR prescription". Voie : PO -> 4132161 Oral, IV -> 4171047 Intravenous.
--- 2) Administrations en réanimation (src.inputevents) : seulement les items retenus dans
---    Usagi (usagi_02 : antibiotiques, diurétiques...). type = 32818 "EHR administration
---    record", voie intraveineuse, quantité = dose administrée.
--- 3) Les rares codes ICD de domaine "Drug" (etl_map.evenements_icd).
---
--- drug_source_value = nom du médicament (prescriptions) ou itemid (réanimation) ;
--- drug_source_concept_id = concept NDC du code source quand il existe.
 -- =====================================================================================
 DELETE FROM {SCHEMA}.drug_exposure;
 
 INSERT INTO {SCHEMA}.drug_exposure BY NAME
 WITH presc AS (
-    -- on numérote les prescriptions pour pouvoir leur rattacher une ou plusieurs cibles
     SELECT ROW_NUMBER() OVER () AS rid, p.*
     FROM src.prescriptions p
-    WHERE p.starttime IS NOT NULL                  -- une exposition doit avoir une date de début
+    WHERE p.starttime IS NOT NULL
 ),
-cible_ndc AS (                                     -- a) cible par le code NDC
+cible_ndc AS (
     SELECT p.rid, n.target_concept_id
     FROM presc p
     JOIN etl_map.ndc_cibles n ON n.ndc = p.ndc
     WHERE n.target_concept_id <> 0
 ),
-cible_nom AS (                                     -- b) cible par le nom (Usagi), si pas de NDC
+cible_nom AS (
     SELECT p.rid, u.target_concept_id
     FROM presc p
     JOIN etl_map.usagi_cibles u
@@ -61,7 +45,7 @@ medicaments AS (
            TRIM(CONCAT_WS(' ', p.dose_val_rx, p.dose_unit_rx)) AS sig
     FROM presc p
     LEFT JOIN cibles c USING (rid)
-    LEFT JOIN {SCHEMA}.concept ndc                   -- concept du code NDC lui-même
+    LEFT JOIN {SCHEMA}.concept ndc
       ON ndc.vocabulary_id = 'NDC' AND ndc.concept_code = p.ndc
 
     UNION ALL

@@ -1,15 +1,5 @@
 -- =====================================================================================
 -- cdm.visit_occurrence : 1 ligne par séjour hospitalier  (source : src.admissions)
---
--- - visit_occurrence_id = hadm_id (identifiant MIMIC conservé)
--- - visit_concept_id :
---     * passage aux urgences avant l'hospitalisation (edregtime renseigné)
---         -> 262  "Emergency Room and Inpatient Visit"
---     * sinon -> 9201 "Inpatient Visit"
---   Tous les séjours de admissions sont des hospitalisations (même "OBSERVATION" :
---   le patient a un lit) ; le type MIMIC est gardé dans visit_source_value.
--- - visit_type_concept_id = 32817 (EHR)
--- - provenance / destination : gardées en texte (source_value), sans concept standard.
 -- =====================================================================================
 DELETE FROM {SCHEMA}.visit_occurrence;
 
@@ -29,7 +19,6 @@ SELECT
     admission_location                             AS admitted_from_source_value,
     0                                              AS discharged_to_concept_id,
     discharge_location                             AS discharged_to_source_value,
-    -- séjour précédent du même patient (NULL pour le premier)
     LAG(hadm_id) OVER (PARTITION BY subject_id ORDER BY admittime)
                                                    AS preceding_visit_occurrence_id
 FROM src.admissions;

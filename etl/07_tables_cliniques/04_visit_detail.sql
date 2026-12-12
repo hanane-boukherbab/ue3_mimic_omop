@@ -1,11 +1,5 @@
 -- =====================================================================================
 -- cdm.visit_detail : 1 ligne par passage en réanimation  (source : src.icustays)
---
--- Un passage en réanimation est une partie d'un séjour hospitalier : il est rattaché
--- à son séjour par visit_occurrence_id = hadm_id.
--- - visit_detail_id         = stay_id (identifiant MIMIC conservé)
--- - visit_detail_concept_id = 32037 "Intensive Care"
--- - le nom de l'unité (MICU, SICU...) est gardé dans visit_detail_source_value.
 -- =====================================================================================
 DELETE FROM {SCHEMA}.visit_detail;
 

@@ -1,14 +1,5 @@
 -- =====================================================================================
 -- cdm.condition_occurrence : diagnostics  (source : etl_map.evenements_icd, domaine Condition)
---
--- - condition_concept_id        : concept standard SNOMED (via "Maps to", vérifié à l'étape 6)
---                                 ou 0 si le code n'a pas pu être aligné (il est quand même gardé)
--- - condition_source_value      : code ICD tel qu'il est dans MIMIC (ex. 5849, N179)
--- - condition_source_concept_id : concept du code ICD lui-même (ICD9CM / ICD10CM)
--- - dates : celles du séjour (MIMIC ne date pas les diagnostics, ils sont codés à la sortie)
--- - condition_type_concept_id   = 32821 "EHR billing record" (codage PMSI-like de fin de séjour)
--- - condition_status_concept_id : seq_num = 1 -> 32902 diagnostic principal,
---                                 sinon       -> 32908 diagnostic secondaire
 -- =====================================================================================
 DELETE FROM {SCHEMA}.condition_occurrence;
 

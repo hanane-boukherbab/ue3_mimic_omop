@@ -1,12 +1,5 @@
-/* =========================================================
-   questionnaire.js – onglets « Questions & requêtes » et « Requête libre »
-   Crée une carte par question (js/questions.js), exécute les requêtes
-   avec DuckDB (js/base.js) et affiche le tableau, le graphique et,
-   si besoin, le test de Fisher.
-   ========================================================= */
+/* ===== questionnaire.js – onglets « Questions & requêtes » et « Requête libre » ===== */
 
-/* Le moteur SQL (js/base.js) est chargé à part : si son chargement échoue,
-   les cartes s'affichent quand même, avec un message qui explique pourquoi. */
 let executer = null;
 const etat = document.getElementById("etat-base");
 let omopDisponible = false;
@@ -17,7 +10,6 @@ function erreurBase(message) {
 }
 
 if (location.protocol === "file:") {
-  // Page ouverte par double-clic sur index.html : le navigateur bloque la lecture des données
   erreurBase("Page ouverte par double-clic : fermer et lancer lancer.bat");
 } else {
   import("./base.js")
@@ -41,7 +33,6 @@ const graphiquesQuestions = {};
 function afficherResultat(zone, resultat, duree, question, cle) {
   const { colonnes, lignes } = resultat;
 
-  // Tableau HTML
   let html = "<p class='meta'>" + lignes.length + " ligne(s) · " + duree + " ms</p>";
   html += "<div class='tableau-defilant'><table><tr>" + colonnes.map(c => "<th>" + c + "</th>").join("") + "</tr>";
   lignes.slice(0, 200).forEach(function (ligne) {
@@ -50,7 +41,6 @@ function afficherResultat(zone, resultat, duree, question, cle) {
   html += "</table></div>";
   if (lignes.length > 200) html += "<p class='meta'>Seules les 200 premières lignes sont affichées.</p>";
 
-  // Test de Fisher : 2 lignes, colonnes [groupe, oui, non]
   if (question && question.fisher && lignes.length === 2) {
     const [a, b] = [lignes[0][1], lignes[0][2]];
     const [c, d] = [lignes[1][1], lignes[1][2]];
@@ -60,11 +50,9 @@ function afficherResultat(zone, resultat, duree, question, cle) {
       (f.p < 0.05 ? " (significatif)" : " (non significatif)") + "</p>";
   }
 
-  // Emplacement du graphique
   if (question && question.graphique) html += "<div class='zone-graphique'><canvas></canvas></div>";
   zone.innerHTML = html;
 
-  // Graphique en barres
   if (question && question.graphique) {
     const ix = colonnes.indexOf(question.graphique.x);
     const iy = colonnes.indexOf(question.graphique.y);
@@ -122,7 +110,6 @@ window.QUESTIONS.forEach(function (q, i) {
   let version = "source";
   editeur.value = q.source;
 
-  // Changer de version (sources / OMOP)
   carte.querySelectorAll(".version").forEach(function (bouton) {
     bouton.addEventListener("click", function () {
       carte.querySelectorAll(".version").forEach(b => b.classList.remove("actif"));
@@ -133,7 +120,6 @@ window.QUESTIONS.forEach(function (q, i) {
     });
   });
 
-  // Exécuter
   carte.querySelector(".executer").addEventListener("click", function () {
     if (version === "omop" && !omopDisponible) {
       zone.innerHTML = "<p class='erreur-sql'>L'entrepôt OMOP n'est pas encore chargé : " +

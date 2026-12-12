@@ -1,17 +1,13 @@
-/* =========================================================
-   Style de l'Explorateur IRA
-   Toutes les couleurs sont définies ici une seule fois :
-   pour changer le thème, il suffit de modifier ces variables.
-   ========================================================= */
+/* ===== Style de l'Explorateur IRA ===== */
 :root {
-  --bleu-fonce: #17365d;     /* en-tête, titres */
-  --bleu:       #2370cd;     /* boutons, onglet actif */
+  --bleu-fonce: #17365d;
+  --bleu:       #2370cd;
   --bleu-pale:  #e8f1fc;
-  --orange:     #c25a12;     /* badge « sources MIMIC » */
+  --orange:     #c25a12;
   --orange-pale:#fdeee3;
-  --fond:       #f5f7fa;     /* fond de la page */
+  --fond:       #f5f7fa;
   --blanc:      #ffffff;
-  --trait:      #dfe4ea;     /* bordures */
+  --trait:      #dfe4ea;
   --texte:      #1d2430;
   --texte-doux: #5f6b7a;
   --vert:       #1e7b45;
@@ -117,7 +113,6 @@ footer { text-align: center; font-size: 13px; color: var(--texte-doux); padding:
 
 details summary { cursor: pointer; color: var(--bleu); font-size: 14px; margin-bottom: 8px; }
 
-/* Zone de code SQL */
 .editeur {
   width: 100%;
   min-height: 170px;

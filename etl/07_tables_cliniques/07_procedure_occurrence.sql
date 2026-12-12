@@ -1,12 +1,5 @@
 -- =====================================================================================
 -- cdm.procedure_occurrence : actes  (2 sources réunies)
---
--- 1) Codes ICD de domaine "Procedure" (etl_map.evenements_icd) : surtout procedures_icd.
---    Les codes ICD-10-PCS restent à 0 : ce vocabulaire n'est pas dans le téléchargement
---    Athena (voir statut dans le mapping ICD). type = 32821 (EHR billing record).
--- 2) Actes de réanimation (src.procedureevents) : seulement les items retenus dans Usagi
---    (usagi_05 : dialyse, cathéters, radio...), alignés vers SNOMED.
---    type = 32817 (EHR), rattachés au passage en réa (visit_detail_id = stay_id).
 -- =====================================================================================
 DELETE FROM {SCHEMA}.procedure_occurrence;
 
@@ -26,7 +19,7 @@ WITH actes AS (
            u.target_concept_id, e.starttime, e.endtime,
            32817, CAST(e.itemid AS VARCHAR), 0
     FROM src.procedureevents e
-    JOIN etl_map.usagi_cibles u              -- JOIN : uniquement les items retenus dans Usagi
+    JOIN etl_map.usagi_cibles u
       ON  u.source_vocabulary_id = 'MIMIC_proc_item'
       AND u.source_code = CAST(e.itemid AS VARCHAR)
 )

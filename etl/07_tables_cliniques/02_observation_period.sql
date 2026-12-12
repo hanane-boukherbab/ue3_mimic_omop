@@ -1,11 +1,5 @@
 -- =====================================================================================
 -- cdm.observation_period : période pendant laquelle on "voit" chaque patient
---
--- Une seule période par patient : de la première à la dernière date connue, toutes
--- sources confondues (séjours, biologie, y compris la biologie hors séjour).
--- C'est la règle la plus simple ; les requêtes OMOP (cohortes) exigent que chaque
--- événement tombe dans une période d'observation.
--- period_type_concept_id = 32817 (EHR).
 -- =====================================================================================
 DELETE FROM {SCHEMA}.observation_period;
 

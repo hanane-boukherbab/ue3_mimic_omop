@@ -1,21 +1,5 @@
 -- =====================================================================================
 -- cdm.measurement : mesures  (3 sources réunies)
---
--- 1) Biologie (src.labevents) : TOUTES les analyses sont chargées.
---    Les 72 analyses retenues dans Usagi (usagi_03 : créatinine, urée, potassium...) ont
---    un concept LOINC ; les autres gardent 0 mais restent interrogeables par leur itemid.
---    Une partie de la biologie est faite hors séjour (hadm_id vide) -> visit_occurrence_id NULL.
---    type = 32856 "Lab".
--- 2) Diurèse en réanimation (src.outputevents) : seulement les items urinaires retenus
---    dans Usagi (usagi_04 : Foley, Void...), tous alignés vers le LOINC "Urine output".
---    type = 32817 (EHR).
--- 3) Les rares codes ICD de domaine "Measurement" (etl_map.evenements_icd).
--- 4) Poids en réanimation (src.procedureevents.patientweight) -> 3025315 "Body weight",
---    en kg (9529). Une ligne par valeur distincte et par horaire. Il sert au calcul du
---    stade KDIGO par la diurèse (mL/kg/h). type = 32817 (EHR).
---
--- Unité : alignée avec Usagi (usagi_06, vocabulaire UCUM) ; non alignée -> 0,
--- l'unité d'origine reste dans unit_source_value.
 -- =====================================================================================
 DELETE FROM {SCHEMA}.measurement;
 
@@ -30,7 +14,7 @@ WITH mesures AS (
            CAST(l.itemid AS VARCHAR) AS source_value, 0 AS source_concept_id,
            l.value AS valeur_source, NULL::INTEGER AS unite_concept_id
     FROM src.labevents l
-    LEFT JOIN etl_map.usagi_cibles u          -- LEFT JOIN : toutes les analyses sont gardées
+    LEFT JOIN etl_map.usagi_cibles u
       ON  u.source_vocabulary_id = 'MIMIC_lab_item'
       AND u.source_code = CAST(l.itemid AS VARCHAR)
 
@@ -42,7 +26,7 @@ WITH mesures AS (
            o.value, o.valueuom, NULL, NULL,
            CAST(o.itemid AS VARCHAR), 0, CAST(o.value AS VARCHAR), NULL
     FROM src.outputevents o
-    JOIN etl_map.usagi_cibles u               -- JOIN : uniquement les items urinaires d'Usagi
+    JOIN etl_map.usagi_cibles u
       ON  u.source_vocabulary_id = 'MIMIC_output_item'
       AND u.source_code = CAST(o.itemid AS VARCHAR)
 
@@ -81,6 +65,6 @@ SELECT
     m.unite                          AS unit_source_value,
     m.valeur_source                  AS value_source_value
 FROM mesures m
-LEFT JOIN etl_map.usagi_cibles un             -- alignement de l'unité (UCUM)
+LEFT JOIN etl_map.usagi_cibles un
   ON  un.source_vocabulary_id = 'MIMIC_unit'
   AND un.source_code = m.unite;
