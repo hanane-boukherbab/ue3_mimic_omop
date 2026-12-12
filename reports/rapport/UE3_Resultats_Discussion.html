@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>UE3 – Résultats et discussion</title>
+<style>
+  body{font-family:"Segoe UI",Arial,sans-serif;max-width:820px;margin:32px auto;padding:0 20px;color:#1f2933;line-height:1.55;font-size:15px}
+  h1{font-size:24px;border-bottom:3px solid #2b6cb0;padding-bottom:6px}
+  h2{font-size:20px;color:#2b6cb0;margin-top:36px}
+  h3{font-size:16px;margin-top:22px}
+  table{border-collapse:collapse;margin:10px 0 6px;font-size:14px;width:100%}
+  th,td{border:1px solid #cbd2d9;padding:5px 8px;text-align:center}
+  th{background:#eef2f7}
+  td:first-child,th:first-child{text-align:left}
+  caption{caption-side:top;text-align:left;font-weight:600;padding-bottom:4px}
+  .note{font-size:13px;color:#52606d}
+  .encadre{background:#f5f8fc;border-left:4px solid #2b6cb0;padding:8px 14px;margin:14px 0}
+  .alerte{background:#fff8e6;border-left:4px solid #d69e2e;padding:8px 14px;margin:14px 0;font-size:14px}
+  @media print{.alerte{display:none}body{margin:0}}
+</style>
+</head>
+<body>
+
+<h1>Résultats et discussion</h1>
+
+<div class="alerte"><b>Note pour le trinôme (masquée à l'impression) :</b> les résultats principaux viennent de l'entrepôt OMOP (partie D du notebook). Les chiffres « sources » viennent des requêtes sur les tables MIMIC (parties A–C). Le délai d'apparition de l'IRA n'a été calculé que sur les tables sources. À vérifier avant l'envoi : le diagramme de flux de la partie A3 après la réorganisation des exclusions (97 patients attendus).</div>
+
+<h2>3. Résultats</h2>
+
+<h3>3.1 Population</h3>
+<p>Sur les 100 patients de MIMIC-IV demo, nous avons retenu le premier séjour en réanimation. Deux patients en dialyse chronique ont été exclus, puis deux patients sans aucun critère KDIGO évaluable (moins de deux créatinines et pas de diurèse exploitable). La population analysée compte <b>96 patients</b> dans l'entrepôt OMOP (97 avec les requêtes sur les tables sources).</p>
+
+<table>
+<caption>Tableau 1 – Diagramme de flux (entrepôt OMOP)</caption>
+<tr><th>Étape</th><th>Patients</th></tr>
+<tr><td>Premier séjour en réanimation</td><td>100</td></tr>
+<tr><td>Après exclusion des dialysés chroniques</td><td>98</td></tr>
+<tr><td>Avec au moins un critère KDIGO évaluable</td><td>96</td></tr>
+</table>
+
+<p>Dans les tables sources, l'âge médian était de 63 ans [51–72], 43 % des patients étaient des femmes et la durée médiane de séjour en réanimation était de 2,3 jours.</p>
+
+<h3>3.2 Fréquence de l'IRA</h3>
+<p>Une IRA de stade KDIGO ≥ 1 a été retrouvée chez <b>62 patients sur 96 (65 %)</b>. Les stades 2 et 3 représentent à eux seuls près de la moitié de la population.</p>
+
+<table>
+<caption>Tableau 2 – Stade KDIGO maximal pendant le séjour</caption>
+<tr><th>Stade</th><th>OMOP (n = 96)</th><th>Tables sources (n = 97)</th></tr>
+<tr><td>0 (pas d'IRA)</td><td>34 (35 %)</td><td>35 (36 %)</td></tr>
+<tr><td>1</td><td>16 (17 %)</td><td>15 (15 %)</td></tr>
+<tr><td>2</td><td>26 (27 %)</td><td>27 (28 %)</td></tr>
+<tr><td>3</td><td>20 (21 %)</td><td>20 (21 %)</td></tr>
+</table>
+
+<h3>3.3 Exposition aux néphrotoxiques</h3>
+<p>Dans l'entrepôt, les néphrotoxiques ont été repérés avec la classification ATC. Le médicament le plus fréquent est la vancomycine (55 patients), suivie des IEC (26), du kétorolac (19), de l'ibuprofène (18) et de la pipéracilline-tazobactam (16). Au total, <b>50 patients sur 96 (52 %)</b> ont reçu au moins un néphrotoxique et <b>30 (31 %)</b> ont reçu de la vancomycine IV.</p>
+
+<table>
+<caption>Tableau 3 – Néphrotoxiques retrouvés par code ATC (entrepôt OMOP)</caption>
+<tr><th>Classe / molécule (ATC)</th><th>Patients</th><th>Prescriptions</th></tr>
+<tr><td>Vancomycine (J01XA01)</td><td>55</td><td>599</td></tr>
+<tr><td>IEC (C09A)</td><td>26</td><td>107</td></tr>
+<tr><td>Kétorolac (M01AB15)</td><td>19</td><td>59</td></tr>
+<tr><td>Ibuprofène (M01AE01)</td><td>18</td><td>26</td></tr>
+<tr><td>Pipéracilline-tazobactam (J01CR05)</td><td>16</td><td>285</td></tr>
+<tr><td>ARA2 (C09C)</td><td>6</td><td>34</td></tr>
+<tr><td>Aminosides (J01GB)</td><td>5</td><td>15</td></tr>
+<tr><td>Antiviraux nucléosidiques (J05AB)</td><td>4</td><td>46</td></tr>
+<tr><td>Autres (naproxène, indométacine, amphotéricine B, inhibiteurs de la calcineurine)</td><td>≤ 3</td><td>19</td></tr>
+</table>
+<p class="note">Vancomycine : tous les patients ayant reçu la molécule, toutes voies confondues (la vancomycine orale n'est pas néphrotoxique ; l'analyse principale ne retient que la voie IV).</p>
+
+<h3>3.4 Association entre exposition et IRA (test exact de Fisher)</h3>
+
+<table>
+<caption>Tableau 4 – Associations testées (entrepôt OMOP, n = 96)</caption>
+<tr><th>Exposition → événement</th><th>Exposés</th><th>Non exposés</th><th>OR</th><th>p</th></tr>
+<tr><td>≥ 1 néphrotoxique → IRA</td><td>32/50 (64 %)</td><td>30/46 (65 %)</td><td>0,95</td><td>1,00</td></tr>
+<tr><td>Vancomycine IV → IRA</td><td>22/30 (73 %)</td><td>40/66 (61 %)</td><td>1,79</td><td>0,26</td></tr>
+<tr><td>Vancomycine IV → IRA de stade 3</td><td>9/30 (30 %)</td><td>11/66 (17 %)</td><td>2,14</td><td>0,18</td></tr>
+</table>
+
+<p>Aucune association n'est statistiquement significative. L'exposition globale aux néphrotoxiques ne modifie pas la fréquence de l'IRA (OR ≈ 1). La vancomycine IV va dans le sens d'un risque plus élevé, surtout pour le stade 3 (30 % contre 17 %), mais l'effectif est trop faible pour conclure. Les requêtes sur les tables sources donnent la même conclusion (néphrotoxiques : OR 0,65, p = 0,40 ; vancomycine IV : OR 1,38, p = 0,64 ; stade 3 : OR 2,19, p = 0,16).</p>
+
+<h3>3.5 Délai entre la vancomycine IV et l'IRA (tables sources)</h3>
+<p>Parmi les 26 patients sous vancomycine IV dans les tables sources, 18 ont développé une IRA. Le délai médian entre la première administration et l'IRA était de <b>0,6 jour</b> (IQR 0,3–1,0). 16 IRA sur 18 sont survenues dans les 48 premières heures, et aucune après le 4<sup>e</sup> jour (suivi maximal : 6,6 jours).</p>
+
+<h3>3.6 Requêtes standardisées et requêtes sur les codes sources</h3>
+<table>
+<caption>Tableau 5 – Comparaison des deux façons d'interroger l'entrepôt</caption>
+<tr><th>Indicateur</th><th>Codes / libellés sources</th><th>Concepts standard</th></tr>
+<tr><td>Patients avec une IRA codée (CIM N17 / 584 vs SNOMED 197320 + descendants)</td><td>35</td><td>35</td></tr>
+<tr><td>Patients exposés à un néphrotoxique (recherche texte vs ATC)</td><td>73</td><td>75</td></tr>
+<tr><td>Prescriptions sans concept standard (drug_concept_id = 0)</td><td colspan="2">4 621</td></tr>
+</table>
+<p>Pour les diagnostics, les deux approches donnent exactement le même résultat. Pour les médicaments, l'ATC retrouve en plus des molécules absentes de notre liste texte, comme l'irbésartan et le ramipril. À l'inverse, 4 621 prescriptions n'ont pas été alignées et restent invisibles pour une requête standardisée.</p>
+
+<h3>3.7 Concordance entre IRA codée et IRA KDIGO</h3>
+<table>
+<caption>Tableau 6 – IRA KDIGO × IRA codée dans l'hospitalisation (entrepôt OMOP, n = 96)</caption>
+<tr><th></th><th>IRA codée</th><th>Non codée</th><th>Total</th></tr>
+<tr><td>IRA KDIGO</td><td>24</td><td>38</td><td>62</td></tr>
+<tr><td>Pas d'IRA KDIGO</td><td>3</td><td>31</td><td>34</td></tr>
+<tr><td>Total</td><td>27</td><td>69</td><td>96</td></tr>
+</table>
+<p>Le tableau est identique avec le concept standard et avec les codes sources. En prenant KDIGO comme référence, le codage a une <b>sensibilité de 39 %</b> (24/62), une spécificité de 91 % (31/34) et une valeur prédictive positive de 89 % (24/27). L'accord global est de 57 % (kappa de Cohen = 0,24, accord faible). Les tables sources donnent des valeurs proches (25/62 IRA codées, sensibilité 40 %).</p>
+
+<h2>4. Discussion</h2>
+
+<h3>4.1 Principaux résultats</h3>
+<p>L'IRA est très fréquente dans cette population de réanimation (65 %). Nous n'avons pas mis en évidence d'association entre l'exposition aux néphrotoxiques et l'IRA. La vancomycine IV est associée à une tendance non significative vers plus d'IRA graves (stade 3). Les IRA survenant sous vancomycine apparaissent très tôt, souvent dans les 24 heures.</p>
+
+<h3>4.2 Interprétation</h3>
+<ul>
+  <li><b>Manque de puissance.</b> Avec 96 patients, seul un effet très fort aurait pu être détecté. Une absence de significativité ne veut pas dire une absence d'effet.</li>
+  <li><b>Biais d'indication.</b> Les patients sous vancomycine IV ou sous pipéracilline-tazobactam sont souvent septiques. Le sepsis est lui-même une cause majeure d'IRA. Une partie de la tendance observée peut venir de la gravité des patients et non du médicament.</li>
+  <li><b>Délai trop court pour être causal.</b> Une néphrotoxicité médicamenteuse met en général plusieurs jours à apparaître. Des IRA à 0,6 jour en médiane sont plus probablement présentes dès l'admission ou liées à l'état initial du patient.</li>
+  <li><b>Biais de fenêtre d'exposition et de temps immortel.</b> L'exposition est mesurée sur tout le séjour, sans vérifier qu'elle précède l'IRA. Les patients restés plus longtemps ont plus de chances d'être exposés. Une analyse « landmark » ou une exposition limitée à la période avant l'IRA corrigerait ce biais.</li>
+  <li><b>Néphrotoxiques en général.</b> L'OR proche de 1 vient probablement du mélange de médicaments très différents (AINS, IEC, antibiotiques), donnés à des patients différents.</li>
+</ul>
+
+<h3>4.3 Apport de la standardisation OMOP</h3>
+<ul>
+  <li><b>Diagnostics :</b> la standardisation CIM → SNOMED est fiable ici (35 = 35). La hiérarchie <code>concept_ancestor</code> permet d'écrire une seule requête, quel que soit le code CIM-9 ou CIM-10 d'origine.</li>
+  <li><b>Médicaments :</b> l'ATC est plus complet qu'une recherche par mots-clés (classes entières, noms commerciaux). Mais les 4 621 prescriptions non alignées montrent que le résultat dépend de la qualité de l'alignement fait avec Usagi.</li>
+  <li><b>Petites différences entre OMOP et sources</b> (96 contre 97 patients, 30 contre 26 sous vancomycine IV) : elles viennent des choix de l'ETL. Par exemple, <code>drug_exposure</code> regroupe plusieurs tables sources, dont probablement les perfusions. Ces écarts montrent qu'il faut documenter chaque règle de transformation.</li>
+</ul>
+
+<h3>4.4 Le codage ne suffit pas à repérer l'IRA</h3>
+<p>Le codage CIM ne retrouve que 39 % des IRA définies par KDIGO. Il repère surtout les formes graves, alors que les IRA de stade 1 sont rarement codées. Une étude qui utiliserait seulement les diagnostics codés sous-estimerait donc fortement l'IRA. C'est un argument pour construire des phénotypes à partir des données biologiques (créatinine, diurèse), ce que permet un entrepôt OMOP avec les tables <code>measurement</code> et <code>drug_exposure</code>.</p>
+
+<h3>4.5 Limites</h3>
+<ul>
+  <li>Base de démonstration de 100 patients : résultats exploratoires, non généralisables.</li>
+  <li>Créatinine de base estimée (minimum des 7 jours avant la réanimation, sinon première valeur) : elle peut surestimer ou sous-estimer le stade.</li>
+  <li>Critère diurèse dépendant du poids d'entrée et de la qualité du recueil.</li>
+  <li>Analyse univariée, sans ajustement sur la gravité (sepsis, vasopresseurs, score de gravité).</li>
+  <li>Une partie des prescriptions n'est pas alignée vers un concept standard.</li>
+</ul>
+
+<h3>4.6 Perspectives</h3>
+<ul>
+  <li>Appliquer les mêmes requêtes sur MIMIC-IV complet : comme elles reposent sur le modèle OMOP, elles sont réutilisables sans modification.</li>
+  <li>Ajouter une régression logistique ajustée sur la gravité.</li>
+  <li>Restreindre l'exposition à la période qui précède l'IRA.</li>
+  <li>Compléter l'alignement des médicaments non alignés.</li>
+</ul>
+
+</body>
+</html>

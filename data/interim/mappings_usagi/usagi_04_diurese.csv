@@ -1,0 +1,7 @@
+source_code,source_concept_id,source_vocabulary_id,source_code_description,target_concept_id,target_vocabulary_id,valid_start_date,valid_end_date,invalid_reason
+226631,0,MIMIC_output_item,PACU Urine,3014315,LOINC,1970-01-01,2099-12-31,
+226559,0,MIMIC_output_item,Foley,3014315,LOINC,1970-01-01,2099-12-31,
+226560,0,MIMIC_output_item,Void,3014315,LOINC,1970-01-01,2099-12-31,
+226627,0,MIMIC_output_item,OR Urine,3014315,LOINC,1970-01-01,2099-12-31,
+226567,0,MIMIC_output_item,Straight Cath,3014315,LOINC,1970-01-01,2099-12-31,
+226561,0,MIMIC_output_item,Condom Cath,3014315,LOINC,1970-01-01,2099-12-31,

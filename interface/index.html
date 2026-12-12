@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorateur IRA – Projet UE3</title>
+
+  <!-- Feuille de style -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Bibliothèque de graphiques (chargée depuis Internet) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- ===================== EN-TÊTE ===================== -->
+  <header class="entete">
+    <div>
+      <h1>Explorateur IRA en réanimation</h1>
+      <p>Projet UE3 · Entrepôt de données de santé alimenté par MIMIC-IV demo 2.2</p>
+    </div>
+    <!-- État de la base interrogeable : rempli par js/base.js -->
+    <div id="etat-base" class="etat chargement">Chargement de l'entrepôt…</div>
+  </header>
+
+  <!-- ===================== ONGLETS ===================== -->
+  <nav class="onglets">
+    <button class="onglet actif" data-onglet="questions">Questions &amp; requêtes</button>
+    <button class="onglet" data-onglet="libre">Requête libre</button>
+    <button class="onglet" data-onglet="vue">Vue d'ensemble</button>
+    <button class="onglet" data-onglet="nephro">Néphrotoxiques</button>
+    <button class="onglet" data-onglet="patient">Dossier patient</button>
+  </nav>
+
+  <main>
+
+    <!-- ===================== ONGLET 1 : QUESTIONS & REQUÊTES ===================== -->
+    <section id="questions" class="section active">
+      <p class="intro">
+        Chaque carte pose une question à l'entrepôt. Choisissez la version de la requête
+        (<span class="badge mimic">Codes sources MIMIC</span> ou <span class="badge omop">OMOP standardisé</span>),
+        modifiez-la si vous le souhaitez, puis exécutez-la : la réponse est calculée en direct sur les données.
+      </p>
+      <!-- Les cartes sont créées par js/questionnaire.js à partir de js/questions.js -->
+      <div id="liste-questions"></div>
+    </section>
+
+    <!-- ===================== ONGLET 2 : REQUÊTE LIBRE ===================== -->
+    <section id="libre" class="section">
+      <div class="carte-question">
+        <h2>Écrire sa propre requête SQL</h2>
+        <p class="explication">Les tables sont rangées en schémas :
+          <code>mimic.*</code> (données sources), <code>etude.*</code> (table d'analyse, un patient par ligne)
+          et <code>omop.*</code> (entrepôt standardisé, quand il est disponible).</p>
+        <textarea id="sql-libre" class="editeur" spellcheck="false">SELECT * FROM etude.patients LIMIT 10;</textarea>
+        <div class="actions">
+          <button class="bouton principal" id="executer-libre">Exécuter</button>
+          <button class="bouton" id="lister-tables">Voir les tables disponibles</button>
+        </div>
+        <div id="resultat-libre" class="resultat"></div>
+      </div>
+    </section>
+
+    <!-- ===================== ONGLET 3 : VUE D'ENSEMBLE ===================== -->
+    <section id="vue" class="section">
+      <div class="filtres">
+        <label>Sexe
+          <select id="filtre-sexe">
+            <option value="tous">Tous</option>
+            <option value="F">Femmes</option>
+            <option value="M">Hommes</option>
+          </select>
+        </label>
+        <span class="titre-filtre">Critères KDIGO :</span>
+        <label><input type="checkbox" class="critere" value="diurese" checked> Diurèse</label>
+        <label><input type="checkbox" class="critere" value="creatinine" checked> Créatinine</label>
+        <label><input type="checkbox" class="critere" value="dialyse" checked> Dialyse</label>
+      </div>
+
+      <div class="cartes">
+        <div class="carte"><span class="valeur" id="kpi-patients">–</span><span class="libelle">patients</span></div>
+        <div class="carte"><span class="valeur" id="kpi-ira">–</span><span class="libelle">avec une IRA</span></div>
+        <div class="carte"><span class="valeur" id="kpi-stade3">–</span><span class="libelle">en stade 3</span></div>
+        <div class="carte"><span class="valeur" id="kpi-dialyse">–</span><span class="libelle">dialysés en réa</span></div>
+      </div>
+
+      <div class="grille">
+        <div class="bloc">
+          <h2>Répartition des stades KDIGO</h2>
+          <canvas id="graph-stades"></canvas>
+        </div>
+        <div class="bloc">
+          <h2>Description de la population</h2>
+          <table id="tableau-population"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ONGLET 4 : NÉPHROTOXIQUES ===================== -->
+    <section id="nephro" class="section">
+      <div class="filtres">
+        <span class="titre-filtre">Classes considérées comme exposition :</span>
+        <div id="liste-classes"></div>
+      </div>
+      <div class="grille">
+        <div class="bloc">
+          <h2>Stades KDIGO selon l'exposition</h2>
+          <canvas id="graph-nephro"></canvas>
+        </div>
+        <div class="bloc">
+          <h2>Tableau croisé et test exact de Fisher</h2>
+          <table id="tableau-croise"></table>
+          <p id="resultat-fisher" class="resultat-fisher"></p>
+          <p class="note">Exposition : prescription active entre l'entrée en réanimation et la première IRA
+            (ou la sortie). Vancomycine : voie intraveineuse uniquement.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ONGLET 5 : DOSSIER PATIENT ===================== -->
+    <section id="patient" class="section">
+      <div class="filtres">
+        <label>Patient <select id="choix-patient"></select></label>
+        <label><input type="checkbox" id="filtre-ira-seule"> Seulement les patients avec une IRA</label>
+      </div>
+      <div class="fiche" id="fiche-patient"></div>
+      <div class="bloc"><h2>Créatinine sérique (mg/dL)</h2><canvas id="graph-creat" height="90"></canvas></div>
+      <div class="bloc"><h2>Diurèse (mL par mesure)</h2><canvas id="graph-urine" height="90"></canvas></div>
+      <div class="bloc"><h2>Néphrotoxiques et diurétiques prescrits pendant la réanimation</h2><canvas id="graph-medic" height="90"></canvas></div>
+      <p class="note">Axe horizontal : heures depuis l'entrée en réanimation (0). Ligne rouge pointillée : première IRA.
+        Valeurs négatives : mesures des 7 jours précédant la réanimation.</p>
+    </section>
+
+  </main>
+
+  <footer>Source des données : <span id="source"></span> · Les données restent sur cet ordinateur.</footer>
+
+  <!-- Données pour les tableaux de bord et liste des tables interrogeables (générées par le notebook) -->
+  <script src="data/donnees.js"></script>
+  <!-- Fonctions de calcul : stades KDIGO, pourcentages, test de Fisher -->
+  <script src="js/calculs.js"></script>
+  <!-- Questions posées à l'entrepôt (texte + requêtes SQL) -->
+  <script src="js/questions.js"></script>
+  <!-- Tableaux de bord (onglets 3 à 5) -->
+  <script src="js/app.js"></script>
+  <!-- Base interrogeable dans le navigateur (DuckDB) et questionnaire (onglets 1 et 2) -->
+  <script src="js/questionnaire.js"></script>
+</body>
+</html>

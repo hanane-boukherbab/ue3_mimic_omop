@@ -1,0 +1,223 @@
+/* =========================================================
+   Style de l'Explorateur IRA
+   Toutes les couleurs sont définies ici une seule fois :
+   pour changer le thème, il suffit de modifier ces variables.
+   ========================================================= */
+:root {
+  --bleu-fonce: #17365d;     /* en-tête, titres */
+  --bleu:       #2370cd;     /* boutons, onglet actif */
+  --bleu-pale:  #e8f1fc;
+  --orange:     #c25a12;     /* badge « sources MIMIC » */
+  --orange-pale:#fdeee3;
+  --fond:       #f5f7fa;     /* fond de la page */
+  --blanc:      #ffffff;
+  --trait:      #dfe4ea;     /* bordures */
+  --texte:      #1d2430;
+  --texte-doux: #5f6b7a;
+  --vert:       #1e7b45;
+  --rouge:      #b3261e;
+  --rayon:      12px;
+  --ombre:      0 1px 3px rgba(23, 54, 93, 0.08), 0 4px 14px rgba(23, 54, 93, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+  line-height: 1.5;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 40px;
+  background: var(--bleu-fonce);
+  color: var(--blanc);
+}
+.entete h1 { margin: 0 0 2px; font-size: 24px; font-weight: 600; }
+.entete p  { margin: 0; opacity: 0.8; font-size: 14px; }
+
+.etat { font-size: 13px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.12); }
+.etat.ok     { background: #dff3e7; color: var(--vert); }
+.etat.erreur { background: #fde4e2; color: var(--rouge); }
+
+/* ---------- Onglets ---------- */
+.onglets {
+  display: flex;
+  gap: 6px;
+  padding: 0 40px;
+  background: var(--blanc);
+  border-bottom: 1px solid var(--trait);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  overflow-x: auto;
+}
+.onglet {
+  border: none;
+  background: none;
+  padding: 15px 16px;
+  font-size: 15px;
+  color: var(--texte-doux);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.onglet:hover { color: var(--bleu); }
+.onglet.actif { color: var(--bleu); border-bottom-color: var(--bleu); font-weight: 600; }
+
+/* ---------- Mise en page ---------- */
+main { padding: 28px 40px 48px; max-width: 1200px; margin: 0 auto; }
+.section { display: none; }
+.section.active { display: block; animation: apparition 0.25s ease; }
+@keyframes apparition { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.intro { color: var(--texte-doux); margin: 0 0 20px; max-width: 900px; }
+footer { text-align: center; font-size: 13px; color: var(--texte-doux); padding: 20px; }
+
+/* ---------- Badges ---------- */
+.badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.badge.mimic { background: var(--orange-pale); color: var(--orange); }
+.badge.omop  { background: var(--bleu-pale);   color: var(--bleu); }
+
+/* ---------- Cartes de questions ---------- */
+.carte-question {
+  position: relative;
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 22px 24px 20px 24px;
+  margin-bottom: 20px;
+}
+.carte-question .numero {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--bleu);
+  background: var(--bleu-pale);
+  border-radius: 8px;
+  padding: 2px 8px;
+}
+.carte-question h2 { margin: 0 60px 6px 0; font-size: 18px; color: var(--bleu-fonce); }
+.explication { margin: 0 0 14px; color: var(--texte-doux); font-size: 14px; }
+
+.versions { display: flex; gap: 8px; margin-bottom: 12px; }
+.version { border: 2px solid transparent; background: none; padding: 2px; border-radius: 999px; cursor: pointer; opacity: 0.55; }
+.version.actif { opacity: 1; border-color: var(--trait); }
+
+details summary { cursor: pointer; color: var(--bleu); font-size: 14px; margin-bottom: 8px; }
+
+/* Zone de code SQL */
+.editeur {
+  width: 100%;
+  min-height: 170px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #e6edf3;
+  background: #1f2633;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  resize: vertical;
+}
+#sql-libre { min-height: 140px; }
+
+/* ---------- Boutons ---------- */
+.actions { display: flex; gap: 10px; margin: 12px 0 4px; }
+.bouton {
+  border: 1px solid var(--trait);
+  background: var(--blanc);
+  color: var(--texte);
+  padding: 9px 16px;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.bouton:hover { border-color: var(--bleu); color: var(--bleu); }
+.bouton.principal { background: var(--bleu); border-color: var(--bleu); color: var(--blanc); }
+.bouton.principal:hover { background: var(--bleu-fonce); color: var(--blanc); }
+
+/* ---------- Résultats ---------- */
+.resultat { margin-top: 10px; }
+.resultat:empty { display: none; }
+.meta { font-size: 12px; color: var(--texte-doux); margin: 6px 0; }
+.tableau-defilant { max-height: 360px; overflow: auto; border: 1px solid var(--trait); border-radius: 8px; }
+.fisher { font-weight: 600; color: var(--bleu-fonce); background: var(--bleu-pale); padding: 10px 14px; border-radius: 8px; }
+.erreur-sql { color: var(--rouge); background: #fde4e2; padding: 10px 14px; border-radius: 8px; font-size: 14px; }
+.zone-graphique { position: relative; height: 260px; max-width: 760px; margin-top: 14px; }
+
+/* ---------- Filtres ---------- */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  font-size: 14px;
+}
+.filtres select { margin-left: 6px; padding: 5px 8px; font-size: 14px; border-radius: 6px; border: 1px solid var(--trait); }
+.titre-filtre { font-weight: 600; }
+#liste-classes { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+
+/* ---------- Chiffres clés ---------- */
+.cartes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 18px;
+  text-align: center;
+}
+.carte .valeur  { display: block; font-size: 28px; font-weight: 700; color: var(--bleu-fonce); }
+.carte .libelle { color: var(--texte-doux); font-size: 14px; }
+
+/* ---------- Blocs graphiques / tableaux ---------- */
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.bloc {
+  background: var(--blanc);
+  border: 1px solid var(--trait);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 18px;
+  margin-bottom: 20px;
+}
+.bloc h2 { margin: 0 0 12px; font-size: 16px; color: var(--bleu-fonce); }
+
+/* ---------- Tableaux ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--trait); text-align: left; }
+th { background: var(--fond); font-weight: 600; position: sticky; top: 0; }
+td.nombre { text-align: right; }
+tr:hover td { background: #fafbfd; }
+
+.resultat-fisher { font-size: 15px; font-weight: 600; margin: 14px 0 6px; }
+.note { font-size: 13px; color: var(--texte-doux); }
+
+/* ---------- Fiche patient ---------- */
+.fiche { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.fiche div { background: var(--blanc); border: 1px solid var(--trait); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.fiche b   { display: block; color: var(--texte-doux); font-size: 12px; font-weight: normal; }
+
+code { background: var(--bleu-pale); color: var(--bleu-fonce); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+
+/* ---------- Écrans étroits ---------- */
+@media (max-width: 900px) {
+  .entete, .onglets, main { padding-left: 16px; padding-right: 16px; }
+  .grille, .cartes, .fiche { grid-template-columns: 1fr; }
+}

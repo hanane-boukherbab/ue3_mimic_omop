@@ -1,0 +1,13 @@
+# Fichiers lourds ou reconstruits par l'ETL (voir README)
+data/processed/
+data/external/vocab_athena/
+data/raw/
+tools/
+*.duckdb
+*.duckdb.wal
+
+# Fichiers temporaires
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*_sauvegarde*.ipynb

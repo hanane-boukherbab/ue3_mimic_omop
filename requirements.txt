@@ -1,0 +1,12 @@
+# Versions exactes utilisées pour construire l'entrepôt et lancer le notebook (Python 3.11.9).
+# Installation :  pip install -r requirements.txt
+
+# ETL (etl/run_etl.py)
+duckdb==2.0.1
+pandas==2.3.3
+
+# Notebook d'analyse (analyses/UE3_requetes.ipynb)
+numpy==2.3.4
+matplotlib==3.10.7
+scipy==1.16.3
+ipykernel==6.30.1
